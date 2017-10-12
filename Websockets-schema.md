@@ -20,6 +20,18 @@ receive (6) ["worker.spawn",{"id":2,"script":"yes abhishek","working_directory":
 ### Additional info
 If you send an additional element in the request array that looks like `{id: 1234}`, a success/failure response will include this id so that you can keep track of which it was responding to. This isn't useful right now, but maybe will be later.
 
+## Job Info Schema
+WebSocket messages used to convey info about running jobs.
+
+`send   (100) ["job.stdout", {id: 123, key: "...", stdout: "abhishek"}]`<br>
+Send a line of program stdout to the server. An empty 'stdout' field in the struct means EOF.
+
+`send   (101) ["job.stderr", {id: 123, key: "...", stderr: "abhishek"}]`<br>
+Send a line of program stderr to the server. An empty 'stderr' field in the struct means EOF.
+
+`send   (102) ["job.return_code", {id: 123, key: "...", return_code: -1}]`<br>
+On job termination, the return code.
+
 ## Js console testing
 ```js
 dispatcher.bind("worker.registered", data=>dispatcher.subscribe("worker."+data.id).bind("worker.spawn", data=>console.log(data)));
